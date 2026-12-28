@@ -128,6 +128,33 @@
   <div class="drawer-backdrop" id="backdrop"></div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">تمت الإضافة للسلة</div>
+  <div class="checkout-modal" id="checkoutModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="checkout-panel">
+      <div class="checkout-header">
+        <h2 id="checkoutTitle">إتمام الطلب</h2>
+        <button id="closeCheckout" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <form id="checkoutForm">
+        <div class="checkout-summary">
+          <span>المجموع المطلوب</span>
+          <strong id="checkoutTotal">0 د.ت.</strong>
+        </div>
+        <label>الاسم واللقب<input name="name" required autocomplete="name" placeholder="مثال: محمد علي"></label>
+        <label>رقم الهاتف<input name="phone" required inputmode="tel" autocomplete="tel" pattern="[0-9 +]{8,16}" placeholder="22 000 000"></label>
+        <label>الولاية
+          <select name="governorate" required>
+            <option value="">اختر الولاية</option>
+            <option>تونس</option><option>أريانة</option><option>بن عروس</option><option>منوبة</option>
+            <option>نابل</option><option>بنزرت</option><option>صفاقس</option><option>سوسة</option>
+            <option>القيروان</option><option>المهدية</option><option>صفاقس</option><option>القصرين</option>
+          </select>
+        </label>
+        <label>العنوان الكامل<textarea name="address" required rows="3" autocomplete="street-address" placeholder="الحي، الشارع، رقم المنزل"></textarea></label>
+        <label class="cod-option"><input type="checkbox" checked disabled><span><strong>الدفع عند الاستلام</strong><small>ادفع نقدًا عند وصول طلبك</small></span></label>
+        <button class="checkout-submit" type="submit">تأكيد الطلب</button>
+      </form>
+    </div>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>

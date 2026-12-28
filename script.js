@@ -176,16 +176,57 @@ document.getElementById("checkoutButton").addEventListener("click", () => {
     setTimeout(() => document.getElementById("toast").textContent = "تمت الإضافة للسلة", 1800);
     return;
   }
+  document.getElementById("checkoutTotal").textContent = document.getElementById("cartTotal").textContent;
+  const modal = document.getElementById("checkoutModal");
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  closeCart();
+});
+
+document.getElementById("closeCheckout").addEventListener("click", () => {
+  const modal = document.getElementById("checkoutModal");
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+});
+
+document.getElementById("checkoutModal").addEventListener("click", event => {
+  if (event.target === event.currentTarget) {
+    event.currentTarget.classList.remove("open");
+    event.currentTarget.setAttribute("aria-hidden", "true");
+  }
+});
+
+document.getElementById("checkoutForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  const data = new FormData(form);
+  const order = {
+    number: `HN-${Date.now().toString().slice(-8)}`,
+    customer: Object.fromEntries(data.entries()),
+    items: cart,
+    total: cart.reduce((sum, entry) => {
+      const product = products.find(item => item.id === entry.id);
+      return sum + product.price * entry.quantity;
+    }, 0),
+    payment: "الدفع عند الاستلام",
+    createdAt: new Date().toISOString()
+  };
+  const orders = JSON.parse(localStorage.getItem("hona-orders") || "[]");
+  orders.push(order);
+  localStorage.setItem("hona-orders", JSON.stringify(orders));
   const toast = document.getElementById("toast");
-  toast.textContent = "تم استلام الطلب بنجاح";
+  toast.textContent = `تم تأكيد الطلب ${order.number}`;
   toast.classList.add("show");
   cart = [];
   saveCart();
   renderCart();
+  form.reset();
+  document.getElementById("checkoutModal").classList.remove("open");
+  document.getElementById("checkoutModal").setAttribute("aria-hidden", "true");
   setTimeout(() => {
     toast.classList.remove("show");
     toast.textContent = "تمت الإضافة للسلة";
-    closeCart();
   }, 1800);
 });
 
