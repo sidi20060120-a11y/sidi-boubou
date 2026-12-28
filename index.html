@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>متجر هُنا | تسوّق بثقة</title>
+  <meta name="description" content="متجر هُنا للتجارة الإلكترونية">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">توصيل مجاني للطلبات فوق 150 د.ت. &nbsp;|&nbsp; الدفع عند الاستلام</div>
+
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="الرئيسية">
+        <span class="brand-mark">ه</span>
+        <span>هُنا</span>
+      </a>
+      <nav class="main-nav" aria-label="القائمة الرئيسية">
+        <a class="active" href="#products">تسوّق</a>
+        <a href="#categories">الأقسام</a>
+        <a href="#features">لماذا هُنا؟</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button" id="searchButton" aria-label="بحث">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg>
+        </button>
+        <button class="icon-button cart-button" id="cartButton" aria-label="سلة التسوق">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">تشكيلة الموسم الجديد</span>
+          <h1>أناقتك تبدأ<br><em>من هنا.</em></h1>
+          <p>اختيارات عصرية بجودة عالية وتصميم يناسب إيقاع حياتك اليومية.</p>
+          <a class="primary-button" href="#products">تسوّق المجموعة <span>←</span></a>
+        </div>
+        <div class="hero-visual" aria-label="أزياء عصرية">
+          <div class="hero-shape"></div>
+          <img src="assets/hero.svg" alt="مجموعة أزياء عصرية">
+          <div class="hero-badge"><strong>-30%</strong><span>عرض خاص</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories section" id="categories">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">اكتشف</span><h2>تسوّق حسب القسم</h2></div>
+          <button class="text-button" data-category="الكل">عرض الكل <span>←</span></button>
+        </div>
+        <div class="category-grid">
+          <button class="category-card" data-category="ملابس">
+            <img src="assets/clothes.svg" alt="ملابس">
+            <span>ملابس</span>
+          </button>
+          <button class="category-card" data-category="إكسسوارات">
+            <img src="assets/accessories.svg" alt="إكسسوارات">
+            <span>إكسسوارات</span>
+          </button>
+          <button class="category-card" data-category="أحذية">
+            <img src="assets/shoes.svg" alt="أحذية">
+            <span>أحذية</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="products section" id="products">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">اختياراتنا لك</span><h2>الأكثر رواجًا</h2></div>
+          <div class="filter-pills" id="filters">
+            <button class="filter active" data-category="الكل">الكل</button>
+            <button class="filter" data-category="ملابس">ملابس</button>
+            <button class="filter" data-category="إكسسوارات">إكسسوارات</button>
+            <button class="filter" data-category="أحذية">أحذية</button>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="container feature-grid">
+        <article><span>01</span><h3>توصيل سريع</h3><p>نوصل طلبك لباب الدار خلال 2 إلى 4 أيام عمل.</p></article>
+        <article><span>02</span><h3>دفع آمن</h3><p>الدفع عند الاستلام أو عبر البطاقة البنكية.</p></article>
+        <article><span>03</span><h3>استبدال سهل</h3><p>استبدل طلبك خلال 7 أيام من الاستلام.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><a class="brand footer-brand" href="#"><span class="brand-mark">ه</span><span>هُنا</span></a><p>أسلوبك، بطريقتك.</p></div>
+      <div><h3>روابط سريعة</h3><a href="#products">تسوّق</a><a href="#categories">الأقسام</a><a href="#features">معلوماتنا</a></div>
+      <div><h3>خدمة الزبائن</h3><a href="tel:+21600000000">اتصل بنا</a><a href="mailto:hello@example.com">راسلنا</a><a href="#">سياسة الاستبدال</a></div>
+    </div>
+    <div class="container copyright">© 2026 متجر هُنا. جميع الحقوق محفوظة.</div>
+  </footer>
+
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <button class="overlay-close" id="closeSearch" aria-label="إغلاق">×</button>
+    <div class="search-box">
+      <label for="searchInput">ما الذي تبحث عنه؟</label>
+      <input id="searchInput" type="search" placeholder="اكتب اسم المنتج..." autocomplete="off">
+      <div id="searchResults"></div>
+    </div>
+  </div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-header"><h2>سلة التسوق</h2><button id="closeCart" aria-label="إغلاق">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>المجموع</span><strong id="cartTotal">0 د.ت.</strong></div>
+      <button class="checkout-button" id="checkoutButton">إتمام الطلب</button>
+    </div>
+  </aside>
+  <div class="drawer-backdrop" id="backdrop"></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">تمت الإضافة للسلة</div>
+  <script src="script.js"></script>
+</body>
+</html>
