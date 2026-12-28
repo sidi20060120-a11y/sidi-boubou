@@ -1,12 +1,12 @@
 const products = [
-  { id: 1, name: "فستان ليل هادئ", category: "ملابس", price: 89, tag: "جديد", image: "assets/dress.svg" },
-  { id: 2, name: "حقيبة جلد كلاسيكية", category: "إكسسوارات", price: 119, tag: "الأكثر مبيعًا", image: "assets/bag.svg" },
-  { id: 3, name: "حذاء رياضي أبيض", category: "أحذية", price: 145, tag: "جديد", image: "assets/sneaker.svg" },
-  { id: 4, name: "بلوزة حريرية", category: "ملابس", price: 72, tag: "موسم جديد", image: "assets/blouse.svg" },
-  { id: 5, name: "نظارة شمسية", category: "إكسسوارات", price: 59, tag: "عرض", image: "assets/glasses.svg" },
-  { id: 6, name: "حذاء جلد بني", category: "أحذية", price: 168, tag: "حصري", image: "assets/shoe.svg" },
-  { id: 7, name: "معطف كلاسيكي", category: "ملابس", price: 210, tag: "جديد", image: "assets/coat.svg" },
-  { id: 8, name: "ساعة ذهبية", category: "إكسسوارات", price: 198, tag: "مميز", image: "assets/watch.svg" }
+  { id: 1, name: "Nike Air Force 1 '07", category: "أحذية", price: 115, tag: "الأكثر مبيعًا", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" },
+  { id: 2, name: "Adidas Ultraboost 22", category: "أحذية", price: 180, tag: "جديد", image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85" },
+  { id: 3, name: "Levi's 501 Original Jeans", category: "ملابس", price: 69, tag: "كلاسيكي", image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85" },
+  { id: 4, name: "Ray-Ban Aviator Classic", category: "إكسسوارات", price: 163, tag: "مميز", image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85" },
+  { id: 5, name: "Fossil Townsman Watch", category: "إكسسوارات", price: 159, tag: "حصري", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85" },
+  { id: 6, name: "Michael Kors Hamilton Tote", category: "إكسسوارات", price: 298, tag: "فاخر", image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85" },
+  { id: 7, name: "The North Face Nuptse Jacket", category: "ملابس", price: 280, tag: "موسم جديد", image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85" },
+  { id: 8, name: "Coach Tabby Shoulder Bag 26", category: "إكسسوارات", price: 295, tag: "مميز", image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85" }
 ];
 
 let cart = JSON.parse(localStorage.getItem("hona-cart") || "[]");
@@ -18,7 +18,7 @@ const backdrop = document.getElementById("backdrop");
 const searchOverlay = document.getElementById("searchOverlay");
 
 function formatPrice(price) {
-  return `${price} د.ت.`;
+  return `$${Number(price).toFixed(2)}`;
 }
 
 function renderProducts(category = "الكل") {
@@ -197,7 +197,7 @@ document.getElementById("checkoutModal").addEventListener("click", event => {
 });
 
 document.getElementById("checkoutForm").addEventListener("submit", event => {
-  event.preventDefault();
+  event.preventEvent();
   const form = event.currentTarget;
   if (!form.reportValidity()) return;
   const data = new FormData(form);
@@ -229,6 +229,10 @@ document.getElementById("checkoutForm").addEventListener("submit", event => {
     toast.textContent = "تمت الإضافة للسلة";
   }, 1800);
 });
+
+document.querySelector(".announcement").textContent = "توصيل مجاني للطلبات فوق $150.00  |  الدفع عند الاستلام";
+document.getElementById("cartTotal").textContent = formatPrice(0);
+document.getElementById("checkoutTotal").textContent = formatPrice(0);
 
 renderProducts();
 renderCart();
